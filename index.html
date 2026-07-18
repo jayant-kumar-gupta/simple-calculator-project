@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prism Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+
+  <main class="calculator-container">
+    <!-- Output Screen -->
+    <section class="display-section">
+      <output id="display" class="output-display" aria-live="polite"></output>
+    </section>
+
+    <!-- Keypad Interface -->
+    <section class="keyboard-section">
+      <!-- Row 1 -->
+      <button class="btn btn-utility" id = "clear" data-action="clear">AC</button>
+      <button class="btn btn-utility" id = "backspace" data-action="backspace" aria-label="Backspace">⌫</button>
+      <button class="btn btn-operator" id = "percent" data-action="percent">%</button>
+      <button class="btn btn-operator" id = "divide" data-operator="divide">÷</button>
+
+      <!-- Row 2 -->
+      <button class="btn btn-num">7</button>
+      <button class="btn btn-num">8</button>
+      <button class="btn btn-num">9</button>
+      <button class="btn btn-operator" data-operator="multiply">x</button>
+
+      <!-- Row 3 -->
+      <button class="btn btn-num">4</button>
+      <button class="btn btn-num">5</button>
+      <button class="btn btn-num">6</button>
+      <button class="btn btn-operator" data-operator="subtract">-</button>
+
+      <!-- Row 4 -->
+      <button class="btn btn-num">1</button>
+      <button class="btn btn-num">2</button>
+      <button class="btn btn-num">3</button>
+      <button class="btn btn-operator" data-operator="add">+</button>
+
+      <!-- Row 5 -->
+      <button class="btn btn-num btn-zero">0</button>
+      <button class="btn btn-num">.</button>
+      <button class="btn" id = "btn-equals" data-action="calculate">=</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

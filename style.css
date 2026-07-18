@@ -1,0 +1,197 @@
+/* Global Reset & Base Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #0b0b0b;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    color: #ffffff;
+}
+
+/* Calculator Container */
+main.calculator-container {
+    width: 100%;
+    max-width: 380px;
+    height: 90vh;
+    max-height: 820px;
+    background-color: #000000;
+    border-radius: 40px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    border: 1px solid #1a1a1a;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Mobile Screen Optimization */
+@media (max-width: 480px) {
+    body {
+        background-color: #000000;
+    }
+
+    main.calculator-container {
+        max-width: none;
+        max-height: none;
+        height: 100dvh;
+        border-radius: 0;
+        border: none;
+        padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 24px)) 16px;
+        gap: 12px;
+    }
+}
+
+/* Display Area (Top 25%) */
+section.display-section {
+    height: 25%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 8px 12px;
+    box-sizing: border-box;
+}
+
+output.output-display {
+    width: 100%;
+    text-align: right;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: auto;
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    user-select: none;
+    pointer-events: none;
+    /* Disable native typing & selections */
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    transition: font-size 0.15s ease-out;
+}
+
+output.output-display::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari, Opera */
+}
+
+/* Keyboard Grid Area (Bottom 75%) */
+section.keyboard-section {
+    height: 75%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 14px;
+    container-type: size;
+    align-items: center;
+    justify-items: center;
+    width: 100%;
+}
+
+@media (max-width: 480px) {
+    section.keyboard-section {
+        gap: 12px;
+    }
+}
+
+/* Interactive Buttons */
+button.btn {
+    /* Calculate size dynamically based on smallest boundary of container */
+    --btn-size: min(calc((100cqw - 3 * 14px) / 4), calc((100cqh - 4 * 14px) / 5));
+    width: var(--btn-size);
+    height: var(--btn-size);
+    min-width: 50px;
+    min-height: 50px;
+    border-radius: 50%;
+    border: none;
+    outline: none;
+    font-size: calc(var(--btn-size) * 0.38);
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.08s cubic-bezier(0.4, 0, 0.2, 1),
+        filter 0.2s ease;
+}
+
+/* Haptic tactile press state */
+button.btn:active {
+    transform: scale(0.92);
+    filter: brightness(1.35);
+}
+
+/* Button Color Profiles */
+
+/* Number Keys */
+button.btn-num {
+    background-color: #333333;
+    color: #ffffff;
+}
+
+button.btn-num:hover {
+    background-color: #4a4a4a;
+}
+
+/* Top Utility Actions */
+button.btn-utility {
+    background-color: #a5a5a5;
+    color: #000000;
+    font-weight: 500;
+}
+
+button.btn-utility:hover {
+    background-color: #c5c5c5;
+}
+
+/* Mathematical Operators */
+button.btn-operator {
+    background-color: #ff9f0a;
+    color: #ffffff;
+    font-weight: 500;
+    font-size: calc(var(--btn-size) * 0.42);
+}
+
+button.btn-operator:hover {
+    background-color: #ffb340;
+}
+
+/* Indicator for selected active operation */
+button.btn-operator.active-op {
+    background-color: #ffffff;
+    color: #ff9f0a;
+}
+
+/* Double Width Zero Button */
+button.btn-zero {
+    grid-column: span 2;
+    aspect-ratio: auto;
+    width: calc(2 * var(--btn-size) + 14px);
+    border-radius: 100px;
+    justify-content: flex-start;
+    padding-left: calc(var(--btn-size) * 0.35);
+}
+
+@media (max-width: 480px) {
+    button.btn-zero {
+        width: calc(2 * var(--btn-size) + 12px);
+    }
+}
