@@ -88,9 +88,9 @@ function calculate(firstValue, operator, secondValue = undefined) {
             return firstValue + secondValue;
         case "-":
             return firstValue - secondValue;
-        case "x":
+        case "*":
             return parseFloat(firstValue * secondValue);
-        case "÷":
+        case "/":
             return parseFloat(firstValue / secondValue);
         case "%":
             if (secondValue === undefined) {
@@ -101,6 +101,7 @@ function calculate(firstValue, operator, secondValue = undefined) {
     }
 }
 
+// Backspace is pressed
 backspace.addEventListener("click", () => {
     if (operator && currentInput === "") {
         // delete the operator that is currently shown
@@ -116,4 +117,70 @@ backspace.addEventListener("click", () => {
 });
 
 
-// Logic Yet to be implemented: Keyboard functionality.
+// Keyboard functionality
+
+document.addEventListener("keydown", (event) => {
+    // Detecting Numbers
+    if (["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "."].includes(event.key)) {
+        currentInput += event.key;
+        updateDisplay();
+    }
+    //Detecting operators
+    else if (["+", "-", '*', "/", "%"].includes(event.key)) {
+        if (operator) {  // When operator is pressed to calculate continuosly
+            secondValue = Number(currentInput);
+            result = calculate(firstValue, operator, secondValue);
+            operator = event.key;
+            firstValue = result;
+            currentInput = "";
+            updateDisplay();
+        } else {         // When the user is calculating initially / operator is pressed for first time.
+            firstValue = Number(currentInput);
+            operator = event.key;
+            currentInput = "";
+            updateDisplay();
+        }
+    }
+    // Detecting Backspace
+    else if (event.key === "Backspace") {
+        if (operator && currentInput === "") {
+            // delete the operator that is currently shown
+            operator = undefined;
+            currentInput = String(firstValue);
+            firstValue = 0;
+        } else if (currentInput.length > 0) {
+            // delete the last digit of the current entry
+            currentInput = currentInput.slice(0, -1);
+        }
+
+        updateDisplay();
+    }
+    // Detecting Clear Button
+    else if (event.key === "Escape") {
+        currentInput = "";
+        firstValue = 0;
+        operator = undefined;
+        updateDisplay();
+    }
+    // Detecting Equal to
+    else if (event.key === "Enter") {
+        if (operator === "%" && currentInput === "") {
+            result = calculate(firstValue, operator);
+            operator = undefined;
+            currentInput = String(result);
+            updateDisplay();
+            return;
+        }
+
+
+        secondValue = Number(currentInput);
+        result = calculate(firstValue, operator, secondValue);
+        operator = undefined;
+        currentInput = String(result);
+        updateDisplay();
+    }
+    // Handling Error
+    else{
+        display.textContent = "Error";
+    }
+});
